@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topps Trade Center</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream: #FAF7F2;
+  --warm-white: #FFFFFF;
+  --ink: #1A1410;
+  --brown: #3D2B1F;
+  --red: #C8362A;
+  --gold: #C9A84C;
+  --light-gold: #F5EDD6;
+  --mid: #F0EBE3;
+  --muted: #8A7968;
+  --border: #E2D9CE;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce {
+  background: var(--ink);
+  color: var(--light-gold);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5vw;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-shop {
+  background: var(--red);
+  color: white !important;
+  padding: 10px 22px;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-shop:hover { background: var(--brown) !important; color: white; }
+
+/* ── HERO ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 88vh;
+}
+.hero-left {
+  background: var(--ink);
+  padding: 6rem 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+}
+.hero-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-desc {
+  color: #9A8F83;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--red);
+  color: white;
+  padding: 14px 32px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: #A82820; }
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 14px 32px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-right {
+  background: var(--mid);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.hero-card {
+  padding: 3rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.hero-card:hover { background: var(--light-gold); }
+.hero-card:last-child { border-bottom: none; }
+.card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--border);
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  line-height: 1;
+  transition: color 0.3s;
+}
+.hero-card:hover .card-num { color: var(--gold); }
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.card-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── INFO STRIP ── */
+.info-strip {
+  background: var(--warm-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 1.5rem 5vw;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.info-icon { font-size: 1.1rem; }
+.info-item strong { color: var(--ink); font-weight: 600; }
+
+/* ── SECTIONS ── */
+.section { padding: 5rem 5vw; }
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.section-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ── CATEGORIES ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.cat-item {
+  background: var(--warm-white);
+  padding: 2rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s;
+  display: block;
+}
+.cat-item:hover { background: var(--light-gold); }
+.cat-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.cat-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.cat-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── PRODUCTS ── */
+.products-section { background: var(--mid); }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.product-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(26,20,16,0.1);
+}
+.product-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: var(--mid);
+  position: relative;
+}
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+.badge-new { background: var(--red); color: white; }
+.badge-hot { background: var(--gold); color: var(--ink); }
+.badge-trade { background: var(--ink); color: white; }
+.product-info { padding: 1.25rem; }
+.product-cat {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.product-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.product-price small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+.add-btn {
+  background: var(--ink);
+  color: white;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: var(--red); }
+
+/* ── EVENTS ── */
+.events-section { background: var(--ink); }
+.events-section .section-label { color: var(--gold); }
+.events-section .section-title { color: white; }
+.events-section .section-link { color: var(--gold); }
+.events-section .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.event-item {
+  background: var(--ink);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.event-item:hover { background: var(--brown); }
+.event-day {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+.event-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+.event-desc {
+  font-size: 0.85rem;
+  color: #7A6D63;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.event-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+}
+
+/* ── BST ── */
+.bst-section { background: var(--cream); }
+.bst-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.bst-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.bst-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(26,20,16,0.08);
+}
+.bst-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+}
+.bst-buy::after { background: var(--gold); }
+.bst-sell::after { background: var(--red); }
+.bst-trade::after { background: var(--ink); }
+.bst-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+.bst-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.bst-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown);
+  color: #9A8F83;
+  padding: 4rem 5vw 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 1rem;
+  display: block;
+  letter-spacing: -0.02em;
+}
+.footer-logo span { color: var(--gold); }
+.footer-desc { font-size: 0.88rem; line-height: 1.8; font-weight: 300; max-width: 260px; }
+.footer-col-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.75rem; }
+.footer-links a { color: #9A8F83; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; font-weight: 300; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .cat-grid { grid-template-columns: repeat(2,1fr); }
+  .bst-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce">Free in-store pickup on all online orders &nbsp;·&nbsp; Est. 1983 &nbsp;·&nbsp; Benton Harbor, MI</div>
+
+<nav>
+  <a href="#" class="nav-logo">Topps <span>Trade</span> Center</a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#trade">Buy/Sell/Trade</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#shop" class="nav-shop">Shop Online</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Southwest Michigan's Game Store · Est. 1983</div>
+    <h1 class="hero-title">Where <em>Collectors</em> Come Home</h1>
+    <p class="hero-desc">Four decades of trading cards, video games, board games, collectibles, and community. Benton Harbor's most trusted game store, now online.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">Browse the Store</a>
+      <a href="#trade" class="btn-ghost">Get a Trade Quote</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="card-num">40+</div>
+      <div class="card-title">Years in Business</div>
+      <div class="card-sub">Family owned since 1983</div>
+    </div>
+    <div class="hero-card">
+      <div class="card-num">3×</div>
+      <div class="card-title">Weekly Events</div>
+      <div class="card-sub">FNM · Pokémon League · Yu-Gi-Oh!</div>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="info-item"><span class="info-icon">📍</span><span><strong>1609 Mall Drive</strong>, Benton Harbor, MI</span></div>
+  <div class="info-item"><span class="info-icon">📞</span><span><strong>269-925-3010</strong></span></div>
+  <div class="info-item"><span class="info-icon">🕐</span><span><strong>Mon–Fri</strong> 11am–7pm &nbsp;·&nbsp; <strong>Sat</strong> 10am–7pm &nbsp;·&nbsp; <strong>Sun</strong> Noon–5pm</span></div>
+  <div class="info-item"><span class="info-icon">✉️</span><span><strong>toppstrade@sbcglobal.net</strong></span></div>
+</div>
+
+<section class="section" id="shop">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Browse Categories</div>
+      <h2 class="section-title">Everything We Carry</h2>
+    </div>
+    <a href="#" class="section-link">View All →</a>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-item" href="#"><span class="cat-emoji">🎮</span><div class="cat-name">Video Games</div><div class="cat-count">New & Used · All Platforms</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🃏</span><div class="cat-name">Magic: The Gathering</div><div class="cat-count">Singles · Sealed · Drafts</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">⚡</span><div class="cat-name">Pokémon TCG</div><div class="cat-count">Booster Boxes · Singles</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">💀</span><div class="cat-name">Yu-Gi-Oh!</div><div class="cat-count">Full Singles Inventory</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🦖</span><div class="cat-name">Other TCGs</div><div class="cat-count">Lorcana · One Piece · F&B</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🎲</span><div class="cat-name">Board Games</div><div class="cat-count">Hundreds of Titles</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🎬</span><div class="cat-name">Movies & Media</div><div class="cat-count">DVD · Blu-ray · 4K</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🏆</span><div class="cat-name">Collectibles</div><div class="cat-count">Figures · Graded Cards</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">👾</span><div class="cat-name">Retro Gaming</div><div class="cat-count">NES through 7th Gen</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🔧</span><div class="cat-name">Accessories</div><div class="cat-count">Sleeves · Deck Boxes · More</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">💿</span><div class="cat-name">Scratch Repair</div><div class="cat-count">CD & DVD Service</div></a>
+    <a class="cat-item" href="#"><span class="cat-emoji">🕹️</span><div class="cat-name">Arcade</div><div class="cat-count">Play In-Store</div></a>
+  </div>
+</section>
+
+<section class="section products-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Online Store</div>
+      <h2 class="section-title">Featured Products</h2>
+    </div>
+    <a href="#" class="section-link">Shop All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background:#F0EBE3"><span>🃏</span><span class="product-badge badge-hot">Hot</span></div>
+      <div class="product-info">
+        <div class="product-cat">Magic: The Gathering</div>
+        <div class="product-name">MTG Booster Box — Latest Set</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting at</small>$109.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#FFF5F5"><span>⚡</span><span class="product-badge badge-new">New</span></div>
+      <div class="product-info">
+        <div class="product-cat">Pokémon TCG</div>
+        <div class="product-name">Scarlet & Violet Booster Box</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting at</small>$89.99</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#F5F0EB"><span>🎮</span><span class="product-badge badge-trade">Trade-In</span></div>
+      <div class="product-info">
+        <div class="product-cat">Retro Games</div>
+        <div class="product-name">SNES & N64 Classic Titles</div>
+        <div class="product-footer">
+          <div class="product-price"><small>From</small>$9.99</div>
+          <button class="add-btn">Shop Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:#F0F5F0"><span>🎲</span><span class="product-badge badge-new">New</span></div>
+      <div class="product-info">
+        <div class="product-cat">Board Games</div>
+        <div class="product-name">New Arrivals — Strategy & Family</div>
+        <div class="product-footer">
+          <div class="product-price"><small>From</small>$24.99</div>
+          <button class="add-btn">Browse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section events-section" id="events">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Weekly Schedule</div>
+      <h2 class="section-title">Events & Tournaments</h2>
+    </div>
+    <a href="#" class="section-link">Full Calendar →</a>
+  </div>
+  <div class="events-grid">
+    <div class="event-item">
+      <div class="event-day">Every Friday · 6:00 PM</div>
+      <div class="event-name">Friday Night Magic</div>
+      <div class="event-desc">Sanctioned FNM tournament. All skill levels welcome. Prize support every week.</div>
+      <span class="event-tag" style="color:#C9A84C; border-color:#C9A84C;">MTG</span>
+    </div>
+    <div class="event-item">
+      <div class="event-day">Every Saturday · 10:00 AM</div>
+      <div class="event-name">Pokémon League</div>
+      <div class="event-desc">Official Pokémon League play. Earn stamps, trade cards, and battle other players.</div>
+      <span class="event-tag" style="color:#FFCC00; border-color:#FFCC00;">Pokémon</span>
+    </div>
+    <div class="event-item">
+      <div class="event-day">Every Wednesday · 6:00 PM</div>
+      <div class="event-name">Yu-Gi-Oh! Locals</div>
+      <div class="event-desc">Sanctioned Yu-Gi-Oh! tournament. Entry includes prize pool eligibility.</div>
+      <span class="event-tag" style="color:#cc66ff; border-color:#cc66ff;">Yu-Gi-Oh!</span>
+    </div>
+    <div class="event-item">
+      <div class="event-day">Monthly Saturday</div>
+      <div class="event-name">Board Game Day</div>
+      <div class="event-desc">Open gaming and demo tables. Try before you buy. Free to attend.</div>
+      <span class="event-tag" style="color:#FF6B35; border-color:#FF6B35;">Board Games</span>
+    </div>
+  </div>
+</section>
+
+<section class="section bst-section" id="trade">
+  <div class="section-header">
+    <div>
+      <div class="section-label">We Want Your Collection</div>
+      <h2 class="section-title">Buy · Sell · Trade</h2>
+    </div>
+  </div>
+  <div class="bst-grid">
+    <div class="bst-card bst-buy">
+      <span class="bst-icon">🛒</span>
+      <div class="bst-title">Buy</div>
+      <p class="bst-text">Thousands of titles in-store and online. New releases, retro classics, sealed product and singles at competitive prices.</p>
+      <a href="#" class="btn-primary" style="display:inline-block; text-align:center;">Shop Online</a>
+    </div>
+    <div class="bst-card bst-sell">
+      <span class="bst-icon">💵</span>
+      <div class="bst-title">Sell</div>
+      <p class="bst-text">Get top dollar for your games, cards, and collectibles. Cash paid on the spot — no waiting, no hassle.</p>
+      <a href="#" class="btn-primary" style="display:inline-block; text-align:center;">Get a Quote</a>
+    </div>
+    <div class="bst-card bst-trade">
+      <span class="bst-icon">🔄</span>
+      <div class="bst-title">Trade</div>
+      <p class="bst-text">Trade in your old games and cards for store credit. The best trade-in value in Southwest Michigan, guaranteed.</p>
+      <a href="#" class="btn-primary" style="display:inline-block; text-align:center;">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">Topps <span>Trade</span> Center</span>
+      <p class="footer-desc">Entertaining Southwest Michigan since 1983. Locally owned, community driven, game obsessed.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Video Games</a></li>
+        <li><a href="#">Trading Cards</a></li>
+        <li><a href="#">Board Games</a></li>
+        <li><a href="#">Collectibles</a></li>
+        <li><a href="#">Movies & Media</a></li>
+        <li><a href="#">Retro Gaming</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Hours</div>
+      <ul class="footer-links">
+        <li><a href="#">Mon–Fri: 11am–7pm</a></li>
+        <li><a href="#">Saturday: 10am–7pm</a></li>
+        <li><a href="#">Sunday: Noon–5pm</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:2699253010">📞 269-925-3010</a></li>
+        <li><a href="mailto:toppstrade@sbcglobal.net">✉️ toppstrade@sbcglobal.net</a></li>
+        <li><a href="#">📍 1609 Mall Drive<br>Benton Harbor, MI 49022</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Topps Trade Center. All rights reserved.</span>
+    <span>Est. 1983 · Benton Harbor, Michigan</span>
+  </div>
+</footer>
+
+</body>
+</html>
